@@ -494,17 +494,17 @@ with st.expander("Bandingkan dua skenario"):
     with st.form("compare_form", enter_to_submit=False):
         comp_col_a, comp_col_b = st.columns(2)
         with comp_col_a:
-            st.markdown("**Scenario A (baseline)**")
-            a_cement = st.number_input("Scenario A Semen (kg/m³)", value=float(base_payload["Cement"]), step=1.0)
-            a_water = st.number_input("Scenario A Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
-            a_age = st.number_input("Scenario A Umur pengujian (days)", value=int(base_payload["Age"]), step=1)
+            st.markdown("**Skenario A (baseline)**")
+            a_cement = st.number_input("Skenario A : Semen (kg/m³)", value=float(base_payload["Cement"]), step=1.0)
+            a_water = st.number_input("Skenario A : Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
+            a_age = st.number_input("Skenario A : Umur pengujian (days)", value=int(base_payload["Age"]), step=1)
         with comp_col_b:
-            st.markdown("**Scenario B (alternative)**")
-            b_cement = st.number_input("Scenario B Semen (kg/m³)", value=float(base_payload["Cement"]) + 30.0, step=1.0)
-            b_water = st.number_input("Scenario B Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
-            b_age = st.number_input("Scenario B Umur pengujian (days)", value=int(base_payload["Age"]), step=1)
+            st.markdown("**Skenario B (aaaa)**")
+            b_cement = st.number_input("Skenario B : Semen (kg/m³)", value=float(base_payload["Cement"]) + 30.0, step=1.0)
+            b_water = st.number_input("Skenario B : Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
+            b_age = st.number_input("Skenario B : Umur pengujian (days)", value=int(base_payload["Age"]), step=1)
 
-        compare_submitted = st.form_submit_button("Compare scenarios", use_container_width=True)
+        compare_submitted = st.form_submit_button("Bandingkan skenario", use_container_width=True)
 
     if compare_submitted:
         payload_a = {**base_payload, "Cement": a_cement, "Water": a_water, "Age": a_age}
@@ -512,8 +512,8 @@ with st.expander("Bandingkan dua skenario"):
         try:
             comp = compare_predictions(payload_a, payload_b)
             m1, m2, m3 = st.columns(3)
-            m1.metric("Scenario A", f"{comp['prediction_a']:.2f} MPa")
-            m2.metric("Scenario B", f"{comp['prediction_b']:.2f} MPa")
+            m1.metric("Skenario A", f"{comp['prediction_a']:.2f} MPa")
+            m2.metric("Skenario B", f"{comp['prediction_b']:.2f} MPa")
             m3.metric("Delta (B - A)", f"{comp['delta']:+.2f} MPa")
         except (ValueError, FileNotFoundError, RuntimeError) as err:
             st.error(str(err))
