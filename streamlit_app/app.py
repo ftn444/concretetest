@@ -496,7 +496,7 @@ with st.expander("Bandingkan dua skenario"):
         with comp_col_a:
             st.markdown("**Scenario A (baseline)**")
             a_cement = st.number_input("Scenario A Semen (kg/m³)", value=float(base_payload["Cement"]), step=1.0)
-            a_water = st.number_input("Scenario A Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
+            a_water = st.number_input("aaaaa A Air (kg/m³)", value=float(base_payload["Water"]), step=1.0)
             a_age = st.number_input("Scenario A Umur pengujian (days)", value=int(base_payload["Age"]), step=1)
         with comp_col_b:
             st.markdown("**Scenario B (alternative)**")
